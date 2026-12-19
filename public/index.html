@@ -104,6 +104,14 @@
             <p id="reading-summary" class="reading-summary"></p>
             <blockquote id="reading-affirmation" class="affirmation-box"></blockquote>
 
+            <div class="tts-bar" aria-label="Hotep Baritone voice narration">
+              <button type="button" id="tts-play-btn" class="btn-secondary tts-btn">
+                &#9654; Listen in Hotep Baritone (Algenib)
+              </button>
+              <span id="tts-status" class="tts-status" role="status" aria-live="polite"></span>
+              <audio id="tts-audio" class="tts-audio" controls hidden></audio>
+            </div>
+
             <div class="practice-grid">
               <div class="practice-cell">
                 <span class="step-tag">Morning</span>
@@ -168,10 +176,84 @@
           </div>
 
           <p class="disclaimer">
-            Educational, historical, and cultural information only — not medical advice, diagnosis, or treatment. Blueprint readings and medallion artwork use Google Gemini cloud inference (with deterministic local fallbacks) and are composited locally at 1080px PNG; avoid entering sensitive personal health details. See our <a href="https://askhotep.ai/privacy/" target="_blank" rel="noopener noreferrer" style="color: var(--gold-light); text-decoration: underline; text-underline-offset: 3px;">Privacy Policy</a> for AI inference &amp; data disclosures.
+            Educational, historical, and cultural information only — not medical advice, diagnosis, or treatment. Blueprint readings, Algenib baritone narration, and medallion artwork use Google Gemini cloud inference (with deterministic local fallbacks) and are composited locally at 1080px PNG; avoid entering sensitive personal health details. See our <a href="https://askhotep.ai/privacy/" target="_blank" rel="noopener noreferrer" style="color: var(--gold-light); text-decoration: underline; text-underline-offset: 3px;">Privacy Policy</a> for AI inference &amp; data disclosures.
           </p>
         </aside>
       </div>
+
+      <!-- 3-Turn Playable African Chronicle Mini-Encounter -->
+      <section class="panel chronicle-panel" id="chronicle-section" aria-label="Playable African Chronicle Mini-Encounter">
+        <div class="chronicle-header">
+          <div>
+            <p class="eyebrow">Playable 3-Turn Mini-Encounter &middot; Clean-Room Historical Preview</p>
+            <h2>African Chronicles: <span>Council of Ma&apos;at</span></h2>
+            <p class="chronicle-intro" id="chronicle-summary">
+              Test three historical stewardship decisions across Mero&euml;, Per Ankh, or Timbuktu and see how your balance of Sustenance, Craft, and Ma&apos;at holds up.
+            </p>
+          </div>
+          <div class="chronicle-picker" id="chronicle-picker" role="tablist" aria-label="Choose Chronicle"></div>
+        </div>
+
+        <div class="chronicle-hud" aria-label="Chronicle stewardship meters">
+          <div class="meter-card">
+            <div class="meter-row">
+              <span>Sustenance</span>
+              <strong id="meter-sustenance-val">50</strong>
+            </div>
+            <div class="meter-track"><div class="meter-fill" id="meter-sustenance-bar" style="width: 50%"></div></div>
+          </div>
+          <div class="meter-card">
+            <div class="meter-row">
+              <span>Craft</span>
+              <strong id="meter-craft-val">50</strong>
+            </div>
+            <div class="meter-track"><div class="meter-fill" id="meter-craft-bar" style="width: 50%"></div></div>
+          </div>
+          <div class="meter-card">
+            <div class="meter-row">
+              <span>Ma&apos;at</span>
+              <strong id="meter-maat-val">50</strong>
+            </div>
+            <div class="meter-track"><div class="meter-fill meter-fill-gold" id="meter-maat-bar" style="width: 50%"></div></div>
+          </div>
+        </div>
+
+        <div class="chronicle-stage" id="chronicle-stage">
+          <div class="chronicle-meta">
+            <span class="badge-gold" id="chronicle-turn-badge">Turn 1 of 3</span>
+            <span class="meta-source" id="chronicle-era-source"></span>
+          </div>
+          <h3 id="chronicle-turn-title"></h3>
+          <p id="chronicle-turn-prompt" class="chronicle-prompt"></p>
+
+          <div class="chronicle-audio-row">
+            <button type="button" id="chronicle-tts-btn" class="btn-ghost tts-mini-btn">
+              &#9654; Narrate Turn (Algenib)
+            </button>
+            <button type="button" id="chronicle-reset-btn" class="btn-ghost tts-mini-btn">
+              Restart Encounter
+            </button>
+          </div>
+
+          <div class="chronicle-choices" id="chronicle-choices"></div>
+          <div class="chronicle-log" id="chronicle-log" aria-live="polite"></div>
+
+          <div class="chronicle-complete" id="chronicle-complete" hidden>
+            <span class="meta-pill" id="chronicle-rank-badge"></span>
+            <h4 id="chronicle-rank-title"></h4>
+            <p id="chronicle-rank-summary"></p>
+            <div class="funnel-ctas">
+              <button type="button" id="chronicle-replay-btn" class="btn-ghost">Replay Council</button>
+              <a id="chronicle-cta-ios" href="https://askhotep.ai/ios/" target="_blank" rel="noopener noreferrer" class="btn-primary">
+                Play Full 5-Region Chronicles on iOS (1 Yr Pro Free) &rarr;
+              </a>
+              <a id="chronicle-cta-android" href="https://askhotep.ai/android/" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+                Join Android Founding Alpha &rarr;
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
 
     <script type="module" src="/app.mjs"></script>

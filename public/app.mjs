@@ -1,9 +1,12 @@
 import {
   FOCUS_PILLARS,
+  MINI_CHRONICLES,
   SALUTATIONS,
   buildUtmLinks,
+  clampChronicleStat,
   parseDateToUtcDayOfYear,
   resolveDailyWisdom,
+  scoreChronicleOutcome,
 } from '/shared/kemeticCalendar.mjs';
 
 const elements = {
@@ -41,6 +44,32 @@ const elements = {
   downloadBtn: document.getElementById('download-btn'),
   nativeShareBtn: document.getElementById('native-share-btn'),
   copyBtn: document.getElementById('copy-btn'),
+  ttsPlayBtn: document.getElementById('tts-play-btn'),
+  ttsStatus: document.getElementById('tts-status'),
+  ttsAudio: document.getElementById('tts-audio'),
+  chroniclePicker: document.getElementById('chronicle-picker'),
+  chronicleSummary: document.getElementById('chronicle-summary'),
+  chronicleTurnBadge: document.getElementById('chronicle-turn-badge'),
+  chronicleEraSource: document.getElementById('chronicle-era-source'),
+  chronicleTurnTitle: document.getElementById('chronicle-turn-title'),
+  chronicleTurnPrompt: document.getElementById('chronicle-turn-prompt'),
+  chronicleChoices: document.getElementById('chronicle-choices'),
+  chronicleLog: document.getElementById('chronicle-log'),
+  chronicleComplete: document.getElementById('chronicle-complete'),
+  chronicleRankBadge: document.getElementById('chronicle-rank-badge'),
+  chronicleRankTitle: document.getElementById('chronicle-rank-title'),
+  chronicleRankSummary: document.getElementById('chronicle-rank-summary'),
+  chronicleTtsBtn: document.getElementById('chronicle-tts-btn'),
+  chronicleResetBtn: document.getElementById('chronicle-reset-btn'),
+  chronicleReplayBtn: document.getElementById('chronicle-replay-btn'),
+  chronicleCtaIos: document.getElementById('chronicle-cta-ios'),
+  chronicleCtaAndroid: document.getElementById('chronicle-cta-android'),
+  meterSustenanceVal: document.getElementById('meter-sustenance-val'),
+  meterSustenanceBar: document.getElementById('meter-sustenance-bar'),
+  meterCraftVal: document.getElementById('meter-craft-val'),
+  meterCraftBar: document.getElementById('meter-craft-bar'),
+  meterMaatVal: document.getElementById('meter-maat-val'),
+  meterMaatBar: document.getElementById('meter-maat-bar'),
 };
 
 const state = {
@@ -50,6 +79,10 @@ const state = {
   aspectRatio: '9:16',
   currentPayload: null,
   artImage: null,
+  chronicleId: MINI_CHRONICLES[0].id,
+  chronicleTurnIdx: 0,
+  chronicleStats: { ...MINI_CHRONICLES[0].startingStats },
+  chronicleHistory: [],
 };
 
 function setStatus(text) {
@@ -97,6 +130,159 @@ function applyLinks(links) {
   elements.ctaPricing.href = links.pricingUrl;
   elements.topIosLink.href = links.iosUrl;
   elements.topAndroidLink.href = links.androidUrl;
+  if (elements.chronicleCtaIos) elements.chronicleCtaIos.href = links.iosUrl;
+  if (elements.chronicleCtaAndroid) elements.chronicleCtaAndroid.href = links.androidUrl;
+}
+
+function speakBrowserFallback(text) {
+  if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
+    return false;
+  }
+  try {
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.rate = 0.94;
+    utter.pitch = 0.88;
+    window.speechSynthesis.speak(utter);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+async function playAlgenibNarration(text, triggerBtn) {
+  const snippet = String(text || '').replace(/\s+/g, ' ').trim().slice(0, 400);
+  if (snippet.length < 8) return;
+  if (triggerBtn) triggerBtn.disabled = true;
+  elements.ttsStatus.textContent = 'Synthesizing Hotep Baritone (Algenib)...';
+
+  try {
+    const resp = await fetch('/api/tts', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text: snippet }),
+    });
+    const data = await resp.json();
+    if (resp.ok && data?.audioDataUrl) {
+      elements.ttsAudio.src = data.audioDataUrl;
+      elements.ttsAudio.hidden = false;
+      elements.ttsStatus.textContent = `Voice: ${data.voiceName || 'Algenib'} (${data.modelUsed}${data.cached ? ' · cached' : ''})`;
+      try {
+        await elements.ttsAudio.play();
+      } catch {
+        // User can tap play directly on the revealed audio controls
+      }
+      return;
+    }
+    const spoke = speakBrowserFallback(snippet);
+    elements.ttsStatus.textContent = spoke
+      ? 'Playing via device voice fallback (Algenib quota/cooldown active).'
+      : 'Audio narration unavailable right now.';
+  } catch {
+    const spoke = speakBrowserFallback(snippet);
+    elements.ttsStatus.textContent = spoke
+      ? 'Playing via device voice fallback.'
+      : 'Could not load voice narration.';
+  } finally {
+    if (triggerBtn) triggerBtn.disabled = false;
+  }
+}
+
+function getActiveChronicle() {
+  return MINI_CHRONICLES.find((c) => c.id === state.chronicleId) || MINI_CHRONICLES[0];
+}
+
+function resetChronicle(chronicleId = state.chronicleId) {
+  const chosen = MINI_CHRONICLES.find((c) => c.id === chronicleId) || MINI_CHRONICLES[0];
+  state.chronicleId = chosen.id;
+  state.chronicleTurnIdx = 0;
+  state.chronicleStats = { ...chosen.startingStats };
+  state.chronicleHistory = [];
+  renderChronicle();
+}
+
+function formatDeltaBadge(deltas) {
+  const parts = [];
+  if (deltas.sustenance) parts.push(`Sustenance ${deltas.sustenance > 0 ? '+' : ''}${deltas.sustenance}`);
+  if (deltas.craft) parts.push(`Craft ${deltas.craft > 0 ? '+' : ''}${deltas.craft}`);
+  if (deltas.maat) parts.push(`Ma'at ${deltas.maat > 0 ? '+' : ''}${deltas.maat}`);
+  return parts.join(' · ');
+}
+
+function renderChronicle() {
+  const chronicle = getActiveChronicle();
+  for (const btn of elements.chroniclePicker.querySelectorAll('.chip-btn')) {
+    btn.classList.toggle('active', btn.dataset.chronicle === chronicle.id);
+  }
+
+  elements.chronicleSummary.textContent = chronicle.summary;
+  elements.chronicleEraSource.textContent = `${chronicle.region} · ${chronicle.era} · ${chronicle.sourceAttribution}`;
+
+  const { sustenance, craft, maat } = state.chronicleStats;
+  elements.meterSustenanceVal.textContent = String(sustenance);
+  elements.meterSustenanceBar.style.width = `${sustenance}%`;
+  elements.meterCraftVal.textContent = String(craft);
+  elements.meterCraftBar.style.width = `${craft}%`;
+  elements.meterMaatVal.textContent = String(maat);
+  elements.meterMaatBar.style.width = `${maat}%`;
+
+  const isDone = state.chronicleTurnIdx >= chronicle.turns.length;
+  elements.chronicleChoices.textContent = '';
+  elements.chronicleLog.textContent = '';
+
+  for (const item of state.chronicleHistory) {
+    const row = document.createElement('div');
+    row.className = 'log-entry';
+    const strong = document.createElement('strong');
+    strong.textContent = `${item.turnTitle}: `;
+    row.appendChild(strong);
+    row.appendChild(document.createTextNode(`${item.consequence} (${item.deltaText})`));
+    elements.chronicleLog.appendChild(row);
+  }
+
+  if (isDone) {
+    const outcome = scoreChronicleOutcome(state.chronicleStats);
+    elements.chronicleTurnBadge.textContent = 'Council Complete · 3 / 3 Turns';
+    elements.chronicleTurnTitle.textContent = `${chronicle.title} — Final Balance`;
+    elements.chronicleTurnPrompt.textContent =
+      'Review your stewardship ledger below or launch another African Chronicle campaign.';
+    elements.chronicleRankBadge.textContent = `Stewardship Average: ${outcome.average}/100`;
+    elements.chronicleRankTitle.textContent = `Rank Earned: ${outcome.rank}`;
+    elements.chronicleRankSummary.textContent = outcome.summary;
+    elements.chronicleComplete.hidden = false;
+    const links = buildUtmLinks(chronicle.pillarId, state.currentPayload?.dayOfYear || 1);
+    elements.chronicleCtaIos.href = links.iosUrl;
+    elements.chronicleCtaAndroid.href = links.androidUrl;
+    return;
+  }
+
+  elements.chronicleComplete.hidden = true;
+  const turn = chronicle.turns[state.chronicleTurnIdx];
+  elements.chronicleTurnBadge.textContent = `Turn ${state.chronicleTurnIdx + 1} of ${chronicle.turns.length}`;
+  elements.chronicleTurnTitle.textContent = turn.title;
+  elements.chronicleTurnPrompt.textContent = turn.prompt;
+
+  for (const choice of turn.choices) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'choice-btn';
+    btn.textContent = choice.label;
+    btn.addEventListener('click', () => {
+      state.chronicleStats = {
+        sustenance: clampChronicleStat(state.chronicleStats.sustenance + (choice.deltas.sustenance || 0)),
+        craft: clampChronicleStat(state.chronicleStats.craft + (choice.deltas.craft || 0)),
+        maat: clampChronicleStat(state.chronicleStats.maat + (choice.deltas.maat || 0)),
+      };
+      state.chronicleHistory.push({
+        turnTitle: turn.title,
+        consequence: choice.consequence,
+        deltaText: formatDeltaBadge(choice.deltas),
+      });
+      state.chronicleTurnIdx += 1;
+      renderChronicle();
+    });
+    elements.chronicleChoices.appendChild(btn);
+  }
 }
 
 function renderReading(payload) {
@@ -515,7 +701,37 @@ function initUi() {
     }
   });
 
+  elements.ttsPlayBtn.addEventListener('click', () => {
+    if (!state.currentPayload) return;
+    const p = state.currentPayload;
+    const script = `${p.blueprint.affirmation} ${p.blueprint.seasonalReading}`;
+    playAlgenibNarration(script, elements.ttsPlayBtn);
+  });
+
+  for (const ch of MINI_CHRONICLES) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = `chip-btn${ch.id === state.chronicleId ? ' active' : ''}`;
+    btn.textContent = ch.title;
+    btn.dataset.chronicle = ch.id;
+    btn.addEventListener('click', () => resetChronicle(ch.id));
+    elements.chroniclePicker.appendChild(btn);
+  }
+
+  elements.chronicleTtsBtn.addEventListener('click', () => {
+    const chronicle = getActiveChronicle();
+    const turn = chronicle.turns[state.chronicleTurnIdx];
+    const text = turn
+      ? `${chronicle.title}. ${turn.title}. ${turn.prompt}`
+      : `${chronicle.title}. ${elements.chronicleRankTitle.textContent}. ${elements.chronicleRankSummary.textContent}`;
+    playAlgenibNarration(text, elements.chronicleTtsBtn);
+  });
+
+  elements.chronicleResetBtn.addEventListener('click', () => resetChronicle(state.chronicleId));
+  elements.chronicleReplayBtn.addEventListener('click', () => resetChronicle(state.chronicleId));
+
   renderReading(buildLocalPreview());
+  renderChronicle();
 }
 
 initUi();

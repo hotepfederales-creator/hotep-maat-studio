@@ -524,3 +524,230 @@ select:focus {
   font-size: 0.74rem;
   color: var(--muted);
 }
+
+.tts-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 0.95rem;
+}
+
+.tts-btn {
+  padding: 0.48rem 0.95rem;
+  min-height: 38px;
+  font-size: 0.8rem;
+}
+
+.tts-status {
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+.tts-audio {
+  width: 100%;
+  height: 36px;
+  margin-top: 0.25rem;
+  border-radius: 0.6rem;
+}
+
+.chronicle-panel {
+  margin-top: 1.75rem;
+}
+
+.chronicle-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.15rem;
+}
+
+.chronicle-header h2 {
+  margin: 0 0 0.35rem;
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+}
+
+.chronicle-header h2 span {
+  color: var(--gold-light);
+}
+
+.chronicle-intro {
+  margin: 0;
+  max-width: 660px;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.chronicle-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chronicle-hud {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1.15rem;
+}
+
+@media (max-width: 640px) {
+  .chronicle-hud {
+    grid-template-columns: 1fr;
+  }
+}
+
+.meter-card {
+  background: rgba(9, 6, 18, 0.72);
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  border-radius: 0.85rem;
+  padding: 0.65rem 0.85rem;
+}
+
+.meter-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+  margin-bottom: 0.4rem;
+  color: var(--muted);
+}
+
+.meter-row strong {
+  color: var(--gold-light);
+  font-variant-numeric: tabular-nums;
+}
+
+.meter-track {
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.meter-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #9d82f5, #d4af37);
+  transition: width 0.25s ease;
+}
+
+.meter-fill-gold {
+  background: linear-gradient(90deg, #d4af37, #f0d77b);
+}
+
+.chronicle-stage {
+  background: var(--surface-elev);
+  border: 1px solid rgba(212, 175, 55, 0.24);
+  border-radius: 1rem;
+  padding: 1.15rem;
+}
+
+.chronicle-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.55rem;
+}
+
+.chronicle-stage h3 {
+  margin: 0 0 0.45rem;
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 1.08rem;
+}
+
+.chronicle-prompt {
+  margin: 0 0 0.9rem;
+  color: #e6e0ef;
+  font-size: 0.92rem;
+}
+
+.chronicle-audio-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-bottom: 0.95rem;
+}
+
+.tts-mini-btn {
+  min-height: 36px;
+  padding: 0.4rem 0.8rem;
+  font-size: 0.78rem;
+}
+
+.chronicle-choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+@media (max-width: 720px) {
+  .chronicle-choices {
+    grid-template-columns: 1fr;
+  }
+}
+
+.choice-btn {
+  text-align: left;
+  padding: 0.85rem 1rem;
+  border-radius: 0.85rem;
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  background: rgba(9, 6, 18, 0.78);
+  color: var(--ivory);
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.12s ease, background 0.15s ease;
+}
+
+.choice-btn:hover {
+  border-color: var(--gold-light);
+  background: rgba(212, 175, 55, 0.12);
+  transform: translateY(-1px);
+}
+
+.chronicle-log {
+  margin-top: 0.9rem;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.log-entry {
+  padding: 0.65rem 0.85rem;
+  border-left: 3px solid var(--gold);
+  background: rgba(9, 6, 18, 0.62);
+  border-radius: 0 0.65rem 0.65rem 0;
+  font-size: 0.82rem;
+  color: #e2dcf0;
+}
+
+.log-entry strong {
+  color: var(--gold-light);
+}
+
+.chronicle-complete {
+  margin-top: 1rem;
+  padding: 1rem;
+  border-radius: 0.85rem;
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.16), rgba(9, 6, 18, 0.88));
+  border: 1px solid rgba(212, 175, 55, 0.45);
+}
+
+.chronicle-complete h4 {
+  margin: 0.25rem 0 0.4rem;
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 1.15rem;
+  color: var(--gold-light);
+}
+
+.chronicle-complete p {
+  margin: 0 0 0.85rem;
+  font-size: 0.88rem;
+  color: #e8e2f3;
+}

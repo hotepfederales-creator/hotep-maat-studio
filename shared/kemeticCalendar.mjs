@@ -377,3 +377,271 @@ export function buildUtmLinks(pillarId, dayOfYear, chatPrompt = '') {
     chatUrl: `https://knowledge.askhotep.ai/chat/?${chatQuery}${utmBase}`,
   };
 }
+
+export const MINI_CHRONICLES = [
+  {
+    id: 'meroe-iron-council',
+    title: 'Meroë: Iron & Hafir Council',
+    region: 'Nile Valley · Kingdom of Kush',
+    era: 'c. 250 BCE',
+    pillarId: 'economic_sovereignty',
+    summary:
+      'Steward Meroë’s ironworks, savannah water reservoirs (hafirs), and Red Sea trade envoys across three council turns.',
+    sourceAttribution:
+      'Curated Nile Valley Archive · Archaeology of Meroë Iron Furnaces & Musawwarat Hafirs',
+    startingStats: { sustenance: 52, craft: 54, maat: 52 },
+    turns: [
+      {
+        title: 'Turn 1 · The Acacia Timber & Furnace Quota',
+        prompt:
+          'Iron smelters along the Meroë ridge request double charcoal rations to forge plows and spearheads before the trade rains. Elders warn the acacia groves near the riverbanks are thinning.',
+        choices: [
+          {
+            id: 'coppice-rotation',
+            label: 'Mandate coppiced acacia rotation & repair existing bellows',
+            consequence:
+              'Output rises steadily without stripping the watershed; master smiths refine tuyere airflow and cut charcoal waste by a third.',
+            deltas: { sustenance: 4, craft: 12, maat: 14 },
+          },
+          {
+            id: 'full-burn',
+            label: 'Clear riverbank timber now to maximize seasonal iron ingots',
+            consequence:
+              'Trade coffers swell fast with heavy ingots, yet dust storms erode nearby millet terraces by late season.',
+            deltas: { sustenance: -10, craft: 18, maat: -8 },
+          },
+        ],
+      },
+      {
+        title: 'Turn 2 · The Great Hafir Before Dry Season',
+        prompt:
+          'Seasonal wadis fill the stone-lined hafir reservoirs outside Musawwarat. Pastoral herders from the Butana plains arrive requesting guaranteed watering turns alongside royal grain farms.',
+        choices: [
+          {
+            id: 'shared-schedule',
+            label: 'Inscribe a public watering ledger shared by herders and farmers',
+            consequence:
+              'Clear daily turns prevent disputes; herders return the favor by guarding caravan wells and supplying hides to city workshops.',
+            deltas: { sustenance: 14, craft: 6, maat: 14 },
+          },
+          {
+            id: 'levy-gates',
+            label: 'Gate the reservoir strictly for palace granaries and charge tolls',
+            consequence:
+              'Palace grain stores peak, but outside clans divert trade caravans toward rival eastern crossings.',
+            deltas: { sustenance: 12, craft: -6, maat: -10 },
+          },
+        ],
+      },
+      {
+        title: 'Turn 3 · The Meroitic Script Trade Compact',
+        prompt:
+          'Red Sea merchants ask to record long-term iron and cotton tallies solely in Greek commercial shorthand. Kushite scribes propose bilingual stelae pairing cursive Meroitic records for local guilds.',
+        choices: [
+          {
+            id: 'bilingual-guild',
+            label: 'Commission bilingual Meroitic-Greek guild records and apprentice local scribes',
+            consequence:
+              'Local artisans retain full pricing transparency and institutional memory across generations, honoring the Kandake’s treasury charter.',
+            deltas: { sustenance: 8, craft: 14, maat: 16 },
+          },
+          {
+            id: 'foreign-ledger',
+            label: 'Use external ledgers alone to close the shipment two days faster',
+            consequence:
+              'Caravans depart early, though local weavers later uncover unverified weight deductions in the off-season audit.',
+            deltas: { sustenance: 4, craft: 6, maat: -12 },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'per-ankh-flood-measure',
+    title: 'Per Ankh: The Akhet Nilometer',
+    region: 'Upper & Lower Kemet',
+    era: 'c. 1950 BCE (Middle Kingdom)',
+    pillarId: 'kemetic_scholarship',
+    summary:
+      'Oversee honest Nilometer measurements, Per Ankh library preservation, and household granary reciprocity during Akhet inundation.',
+    sourceAttribution:
+      'Curated Kemetic Archive · Tale of the Eloquent Peasant & Per Ankh Institutional Records',
+    startingStats: { sustenance: 54, craft: 50, maat: 54 },
+    turns: [
+      {
+        title: 'Turn 1 · Reading the Cubit Scale in Public',
+        prompt:
+          'The Akhet flood peaks two palms lower than last year. A district steward quietly suggests rounding the official cubit reading upward so tax projections look unchanged.',
+        choices: [
+          {
+            id: 'true-measure',
+            label: 'Carve the exact cubit height and adjust grain levies proportionally',
+            consequence:
+              'Farmers keep seed grain for Peret planting instead of fleeing debt; the nome records a calm, honest harvest ledger.',
+            deltas: { sustenance: 14, craft: 6, maat: 16 },
+          },
+          {
+            id: 'inflated-cubit',
+            label: 'Approve the inflated figure to please the regional inspector',
+            consequence:
+              'Short-term revenue looks impressive on papyrus, yet three riverside villages exhaust winter seed stock early.',
+            deltas: { sustenance: -12, craft: 4, maat: -14 },
+          },
+        ],
+      },
+      {
+        title: 'Turn 2 · Copying the Fragile Astronomical & Herbal Scrolls',
+        prompt:
+          'Damp flood air threatens older papyrus rolls in the Per Ankh documenting 36-decan star rises and botanical poultices. Junior scribes are split between copying scrolls and drafting festival hymns.',
+        choices: [
+          {
+            id: 'archive-first',
+            label: 'Assign senior copyists to transcribe decan tables and empirical observations first',
+            consequence:
+              'Clean duplicate rolls survive in dry limestone chests, preserving measurable methods for the next generation of students.',
+            deltas: { sustenance: 4, craft: 16, maat: 12 },
+          },
+          {
+            id: 'ceremony-first',
+            label: 'Prioritize lavish festival banners and postpone scroll transcription',
+            consequence:
+              'The procession dazzles visiting dignitaries, but two decan transit columns are lost to mildew.',
+            deltas: { sustenance: 2, craft: -10, maat: -6 },
+          },
+        ],
+      },
+      {
+        title: 'Turn 3 · The Petition at the Granary Steps',
+        prompt:
+          'A travelling salt trader petitions the court after an estate official seized his donkeys on a narrow towpath. Courtiers urge dismissing the minor claim to save time.',
+        choices: [
+          {
+            id: 'hear-petition',
+            label: 'Hear the full testimony and restore the trader’s goods with public restitution',
+            consequence:
+              'Echoing the Tale of the Eloquent Peasant, fair judgment reassures every caravan that roads under your stewardship obey Ma’at.',
+            deltas: { sustenance: 10, craft: 10, maat: 16 },
+          },
+          {
+            id: 'quiet-dismissal',
+            label: 'Settle quietly in favor of the estate official to avoid embarrassment',
+            consequence:
+              'The afternoon docket clears quickly, but smallholders lose trust in the district weighing scales.',
+            deltas: { sustenance: -4, craft: 2, maat: -14 },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'sankore-manuscript-exchange',
+    title: 'Timbuktu: Sankore Scholar Caravan',
+    region: 'West Sahel · Niger Bend',
+    era: 'c. 1490 CE',
+    pillarId: 'family_order',
+    summary:
+      'Balance trans-Saharan salt-and-book caravans, household library endowments, and courtyard jurisprudence in Timbuktu.',
+    sourceAttribution:
+      'Curated Sahel Archive · Timbuktu Manuscript Families & Sankore Scholarly Tradition',
+    startingStats: { sustenance: 50, craft: 54, maat: 54 },
+    turns: [
+      {
+        title: 'Turn 1 · Salt Slabs vs. Rag Paper & Ink',
+        prompt:
+          'A caravan arrives from Taghaza carrying rock salt and rare Venetian rag paper prized by Sankore astronomers and calligraphers. Warehouse space along the Niger port is tight.',
+        choices: [
+          {
+            id: 'balanced-manifest',
+            label: 'Reserve half the depot for staple salt and endow paper lots for family libraries',
+            consequence:
+              'Food preservation stays secure while copyist households produce annotated legal and astronomical commentaries.',
+            deltas: { sustenance: 12, craft: 14, maat: 12 },
+          },
+          {
+            id: 'speculate-luxury',
+            label: 'Corner luxury trade goods alone and resell at peak dry-season markup',
+            consequence:
+              'Merchant margins spike briefly, but apprenticeship circles stall for want of affordable paper and ink.',
+            deltas: { sustenance: 8, craft: -8, maat: -8 },
+          },
+        ],
+      },
+      {
+        title: 'Turn 2 · Evening Household Study Circle',
+        prompt:
+          'Older scholars propose opening courtyard lantern sessions to working artisans, mothers, and teenage apprentices rather than restricting commentary solely to titled jurists.',
+        choices: [
+          {
+            id: 'open-courtyard',
+            label: 'Host structured dusk study circles open to artisans and families',
+            consequence:
+              'Literacy, household bookkeeping, and conflict mediation spread across every ward of the city.',
+            deltas: { sustenance: 8, craft: 14, maat: 16 },
+          },
+          {
+            id: 'closed-chamber',
+            label: 'Keep debates strictly inside closed private chambers',
+            consequence:
+              'Treatises stay prestigious, yet everyday families miss practical tools for commercial fairness.',
+            deltas: { sustenance: 2, craft: 6, maat: -10 },
+          },
+        ],
+      },
+      {
+        title: 'Turn 3 · Arbitrating a River-Barge Dispute',
+        prompt:
+          'Two river guilds dispute who bears loss after a sudden squall damaged a jointly loaded barge of millet and bound treatises. Both sides present written witness contracts.',
+        choices: [
+          {
+            id: 'proportional-reciprocity',
+            label: 'Enforce shared-risk maritime precedent and organize joint salvage of the books',
+            consequence:
+              'Water-logged folios are dried and re-bound by apprentices; both guilds renew their multi-year river compact.',
+            deltas: { sustenance: 12, craft: 12, maat: 16 },
+          },
+          {
+            id: 'winner-takes-all',
+            label: 'Assign total liability to the smaller boatmen guild to close the case fast',
+            consequence:
+              'Large financiers cheer briefly, but skilled Niger pilots refuse winter grain charters.',
+            deltas: { sustenance: -10, craft: -6, maat: -12 },
+          },
+        ],
+      },
+    ],
+  },
+];
+
+export function clampChronicleStat(value) {
+  return Math.max(0, Math.min(100, Math.round(Number(value) || 0)));
+}
+
+export function scoreChronicleOutcome(stats) {
+  const sustenance = clampChronicleStat(stats?.sustenance);
+  const craft = clampChronicleStat(stats?.craft);
+  const maat = clampChronicleStat(stats?.maat);
+  const avg = Math.round((sustenance + craft + maat) / 3);
+
+  if (maat >= 80 && avg >= 74) {
+    return {
+      rank: "Scribe of Ma'at",
+      average: avg,
+      summary:
+        'Your council balanced material provision, durable craft, and public fairness — the exact triad celebrated in Kemetic & Sahelian stewardship texts.',
+    };
+  }
+  if (avg >= 60 && maat >= 55) {
+    return {
+      rank: 'Steward of the Balance',
+      average: avg,
+      summary:
+        'Solid stewardship under real resource pressure. Replay to test whether tighter reciprocity unlocks higher generational stability.',
+    };
+  }
+  return {
+    rank: 'Seeker of Order',
+    average: avg,
+    summary:
+      'Short-term trade-offs strained either provision or trust. Try another council path to see how transparent measure restores equilibrium.',
+  };
+}
