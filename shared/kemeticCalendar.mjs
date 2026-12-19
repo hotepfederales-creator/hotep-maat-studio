@@ -366,7 +366,7 @@ export function buildUtmLinks(pillarId, dayOfYear, chatPrompt = '') {
   const safePillar = FOCUS_PILLARS.some((p) => p.id === pillarId) ? pillarId : FOCUS_PILLARS[0].id;
   const clampedDay = Math.max(1, Math.min(366, Math.trunc(Number(dayOfYear) || 1)));
   const utmBase =
-    `utm_source=maat_studio&utm_medium=cloud_run_app&utm_campaign=founding_beta_v1012&utm_content=${encodeURIComponent(safePillar)}`;
+    `utm_source=maat_studio&utm_medium=cloud_run_app&utm_campaign=founding_beta_v1013&utm_content=${encodeURIComponent(safePillar)}`;
   const chatQuery = chatPrompt ? `q=${encodeURIComponent(chatPrompt)}&` : '';
 
   return {

@@ -36,8 +36,10 @@ test('UTM conversion links preserve Founding Beta campaigns for every pillar', (
   for (const pillar of FOCUS_PILLARS) {
     const links = buildUtmLinks(pillar.id, 353, 'Tell me about Maat');
     assert.match(links.iosUrl, /^https:\/\/askhotep\.ai\/ios\/\?utm_source=maat_studio/);
+    assert.match(links.iosUrl, /utm_campaign=founding_beta_v1013/);
     assert.match(links.iosUrl, new RegExp(`utm_content=${pillar.id}`));
     assert.match(links.androidUrl, /^https:\/\/askhotep\.ai\/android\/\?utm_source=maat_studio/);
+    assert.match(links.androidUrl, /utm_campaign=founding_beta_v1013/);
     assert.match(links.dailyUrl, /^https:\/\/knowledge\.askhotep\.ai\/daily\/\?day=353/);
     assert.match(links.chatUrl, /^https:\/\/knowledge\.askhotep\.ai\/chat\/\?q=/);
   }
@@ -113,7 +115,11 @@ test('HTTP server serves HTML, health, hardened /api/blueprint & /api/share-art 
 
     const htmlRes = await fetch(`${baseUrl}/`);
     assert.equal(htmlRes.status, 200);
-    assert.match(await htmlRes.text(), /Kemetic Civil Calendar/);
+    const html = await htmlRes.text();
+    assert.match(html, /Kemetic Civil Calendar/);
+    assert.match(html, /Founding Mobile Beta v1\.0\.13/);
+    assert.match(html, /Google Gemini cloud inference/);
+    assert.match(html, /https:\/\/askhotep\.ai\/privacy\//);
 
     const badOriginRes = await fetch(`${baseUrl}/api/blueprint`, {
       method: 'POST',
