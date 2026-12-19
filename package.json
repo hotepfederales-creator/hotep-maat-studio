@@ -1,0 +1,17 @@
+{
+  "name": "hotep-maat-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Kemetic Civil Calendar & Ma'at Blueprint Studio — Google AI Studio & Cloud Run app funneling into Ask Hotep Founding Mobile Betas.",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "start": "node server/index.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "@google/genai": "^1.20.0"
+  }
+}

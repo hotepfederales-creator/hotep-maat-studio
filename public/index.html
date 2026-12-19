@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kemetic Civil Calendar &amp; Ma'at Blueprint Studio | Ask Hotep</title>
+    <meta
+      name="description"
+      content="Calculate your Kemetic Civil Season and 36-Decan Star Watch, generate a Gemini Sovereign Gold Ma'at reading & 9:16/1:1 share card, and claim 1 full year of Hotep Pro free."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=DM+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a href="https://askhotep.ai/" target="_blank" rel="noopener noreferrer" class="brand">
+          <span class="brand-ankh" aria-hidden="true">&#9765;</span>
+          <span>Ask Hotep Studio</span>
+        </a>
+        <nav class="topbar-links" aria-label="Primary links">
+          <a id="top-ios-link" href="https://askhotep.ai/ios/" target="_blank" rel="noopener noreferrer" class="pill-cta">
+            iOS Beta &middot; 1 Yr Free Pro
+          </a>
+          <a id="top-android-link" href="https://askhotep.ai/android/" target="_blank" rel="noopener noreferrer" class="pill-outline">
+            Android Alpha
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="shell">
+      <section class="hero">
+        <p class="eyebrow">365-Day Kemetic Civil Calendar &middot; 36 Decan Star Watches &middot; Google Gemini Powered</p>
+        <h1>Kemetic Civil Calendar &amp; <span>Ma'at Blueprint Studio</span></h1>
+        <p class="hero-sub">
+          Compute today&apos;s Nile Season &amp; Decan alignment deterministically from curated Sebayt primary sources, tailor a daily Ma&apos;at Blueprint, and export a typo-free Sovereign Gold Story (9:16) or Square (1:1) card.
+        </p>
+      </section>
+
+      <div class="studio-grid">
+        <!-- Controls & Generated Blueprint -->
+        <section class="panel" aria-label="Blueprint generator">
+          <div class="calendar-strip" id="calendar-strip">
+            <div>
+              <span class="badge-gold" id="season-badge">Akhet &middot; Decan 1/36</span>
+              <h2 class="cal-title" id="cal-title">Day 1 &middot; Month 1, Day 1</h2>
+              <p class="cal-sub" id="cal-sub">Curated Kemetic Archive</p>
+            </div>
+          </div>
+
+          <form id="blueprint-form" class="studio-form">
+            <div class="field-row">
+              <label for="date-input">
+                <span>Civil Date (UTC)</span>
+                <input type="date" id="date-input" name="date" required />
+              </label>
+
+              <label for="salutation-select">
+                <span>Preferred Address</span>
+                <select id="salutation-select" name="salutation"></select>
+              </label>
+            </div>
+
+            <div class="field-group">
+              <span class="field-label">Life Focus Pillar</span>
+              <div class="pillar-chips" id="pillar-chips" role="radiogroup" aria-label="Life Focus Pillar"></div>
+            </div>
+
+            <label class="field-stack" for="intention-input">
+              <span>Personal Intention or Study Goal <small>(optional, max 140 chars)</small></span>
+              <input
+                type="text"
+                id="intention-input"
+                name="intention"
+                maxlength="140"
+                placeholder="e.g., Steady evening family study &amp; clean morning hydration"
+              />
+            </label>
+
+            <div class="form-actions">
+              <button type="submit" id="generate-btn" class="btn-primary">
+                Generate Gemini Blueprint &amp; Gold Card
+              </button>
+              <button type="button" id="art-refresh-btn" class="btn-secondary">
+                Render Fresh Gold Artwork
+              </button>
+            </div>
+            <p class="status-note" id="status-note" role="status" aria-live="polite"></p>
+          </form>
+
+          <article class="reading-card" id="reading-card" aria-live="polite">
+            <div class="reading-meta">
+              <span class="meta-pill" id="reading-model-pill">Curated Primary-Source Reading</span>
+              <span class="meta-source" id="reading-source"></span>
+            </div>
+            <h3 id="reading-headline"></h3>
+            <p id="reading-summary" class="reading-summary"></p>
+            <blockquote id="reading-affirmation" class="affirmation-box"></blockquote>
+
+            <div class="practice-grid">
+              <div class="practice-cell">
+                <span class="step-tag">Morning</span>
+                <p id="step-morning"></p>
+              </div>
+              <div class="practice-cell">
+                <span class="step-tag">Midday</span>
+                <p id="step-midday"></p>
+              </div>
+              <div class="practice-cell">
+                <span class="step-tag">Evening</span>
+                <p id="step-evening"></p>
+              </div>
+            </div>
+
+            <div class="protocol-bar">
+              <span>Paired Traditional Protocol:</span>
+              <a id="protocol-link" href="https://knowledge.askhotep.ai/protocols/" target="_blank" rel="noopener noreferrer"></a>
+            </div>
+          </article>
+
+          <section class="beta-funnel" aria-label="Ask Hotep Founding Beta offer">
+            <p class="funnel-eyebrow">Founding Mobile Beta v1.0.12 &middot; Limited 30 QA Spots Per Platform</p>
+            <h3>Take 5 Personas, African Chronicles &amp; Daily Decan Widgets Offline</h3>
+            <p>
+              Founding testers on both <strong>iOS (Apple TestFlight)</strong> and <strong>Android (Google Play)</strong> receive <strong>1 full year (365 days) of Hotep Pro free</strong> ($0, no credit card, zero ads) synced across mobile, Web &amp; Telegram.
+            </p>
+            <div class="funnel-ctas">
+              <a id="cta-ios" href="https://askhotep.ai/ios/" target="_blank" rel="noopener noreferrer" class="btn-primary">
+                Claim 1 Full Year of Hotep Pro Free on iOS &rarr;
+              </a>
+              <a id="cta-android" href="https://askhotep.ai/android/" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+                Join 30-Spot Android Founding Alpha &rarr;
+              </a>
+            </div>
+            <div class="funnel-links">
+              <a id="cta-chat" href="https://knowledge.askhotep.ai/chat/" target="_blank" rel="noopener noreferrer">Discuss Today&apos;s Primary Source in Chat &rarr;</a>
+              <a id="cta-daily" href="https://knowledge.askhotep.ai/daily/" target="_blank" rel="noopener noreferrer">365-Day Archive (/daily/) &rarr;</a>
+              <a id="cta-pricing" href="https://askhotep.ai/pricing/" target="_blank" rel="noopener noreferrer">Compare Hotep Pro Plans &rarr;</a>
+            </div>
+          </section>
+        </section>
+
+        <!-- High-DPI Sovereign Gold Share Card Studio -->
+        <aside class="panel card-studio" aria-label="Sovereign Gold Share Card Preview">
+          <div class="studio-toolbar">
+            <h2>Sovereign Share Card</h2>
+            <div class="aspect-toggle" role="group" aria-label="Card aspect ratio">
+              <button type="button" id="ratio-9x16" class="ratio-btn active" data-ratio="9:16">9:16 Story</button>
+              <button type="button" id="ratio-1x1" class="ratio-btn" data-ratio="1:1">1:1 Square</button>
+            </div>
+          </div>
+
+          <div class="canvas-wrap" id="canvas-wrap" data-ratio="9:16">
+            <canvas id="share-canvas" width="1080" height="1920"></canvas>
+          </div>
+
+          <div class="share-actions">
+            <button type="button" id="download-btn" class="btn-primary">Download PNG Card</button>
+            <button type="button" id="native-share-btn" class="btn-secondary">Share Card + Link</button>
+            <button type="button" id="copy-btn" class="btn-ghost">Copy Reading</button>
+          </div>
+
+          <p class="disclaimer">
+            Educational, historical, and cultural information only — not medical advice, diagnosis, or treatment. Card artwork rendered via Gemini &amp; composited locally at 1080px PNG with crisp typography.
+          </p>
+        </aside>
+      </div>
+    </main>
+
+    <script type="module" src="/app.mjs"></script>
+  </body>
+</html>
